@@ -47,7 +47,7 @@ Use `hab bldr channel promote` to promote all packages in one origin channel to 
 hab bldr channel promote -o <ORIGIN> -z <TOKEN> <SOURCE_CHANNEL> <TARGET_CHANNEL>
 ```
 
-Add `--check` to ask Builder to check the combined target and source package dependencies for incompatible versions before promotion. When `--check` detects a conflict, Builder does not promote the packages, and the command exits with a non-zero status. The output names each conflicting package and target platform, its full package identifiers, and the source or target packages that introduced each version. Add `--json` to print Builder's full conflict response as JSON.
+Add `--check` to ask Builder to check the combined target and source package dependencies for incompatible versions before promotion. When `--check` detects a conflict, Builder doesn't promote the packages, and the command exits with a non-zero status. The output names each conflicting package and target platform, its full package identifiers, and the source or target packages that introduced each version. Add `--json` to print Builder's full conflict response as JSON.
 
 ```bash
 hab bldr channel promote --check -o <ORIGIN> -z <TOKEN> dev stable
