@@ -47,7 +47,7 @@ Use `hab bldr channel promote` to promote all packages in one origin channel to 
 hab bldr channel promote -o <ORIGIN> -z <TOKEN> <SOURCE_CHANNEL> <TARGET_CHANNEL>
 ```
 
-Add `--check` to ask Builder to check the combined target and source package dependencies for incompatible versions before promotion. A conflict stops the promotion and exits non-zero. The output names each conflicting package and target platform, its full package identifiers, and the source or target packages that introduced each version. Add `--json` to print Builder's full conflict response as JSON.
+Add `--check` to ask Builder to check the combined target and source package dependencies for incompatible versions before promotion. When `--check` detects a conflict, Builder does not promote the packages, and the command exits with a non-zero status. The output names each conflicting package and target platform, its full package identifiers, and the source or target packages that introduced each version. Add `--json` to print Builder's full conflict response as JSON.
 
 ```bash
 hab bldr channel promote --check -o <ORIGIN> -z <TOKEN> dev stable
@@ -59,7 +59,7 @@ Add `--snapshot` to create a channel containing the target channel's packages af
 hab bldr channel promote --check --snapshot -o <ORIGIN> -z <TOKEN> dev stable
 ```
 
-These flags require a recent Builder. Older Builders may ignore them and still promote packages. An empty success response is normal for a successful `--check`, so it cannot confirm whether an older Builder ran the check. With `--snapshot`, an empty success response means no snapshot was confirmed, and the CLI reports that.
+These flags require a recent Builder. Older Builders may ignore them and still promote packages. An empty success response is normal for a successful `--check`, so it can't confirm whether an older Builder ran the check. With `--snapshot`, an empty success response means no snapshot was confirmed, and the CLI reports that.
 
 ### Combining an update strategy with channels
 
@@ -86,7 +86,7 @@ While that service is running, update your package, rebuild it, and then promote
 
 ### Listing and filtering channels
 
-Use `hab bldr channel list` to list the channels of an origin, one name per line. Add `--sandbox` to include sandbox channels. Use `--filter <STRING>` to list only channels whose names contain the string. The match is case-sensitive, and an empty or whitespace-only value is rejected.
+Use `hab bldr channel list` to list the channels of an origin, one name for each line. Add `--sandbox` to include sandbox channels. Use `--filter <STRING>` to list only channels whose names contain the string. The match is case-sensitive, and an empty or whitespace-only value is rejected.
 
 ```bash
 hab bldr channel list <ORIGIN> --filter test
@@ -102,7 +102,7 @@ Use `hab bldr channel list-packages` to see every package promoted to a channel:
 hab bldr channel list-packages core stable
 ```
 
-The command prints one fully qualified `<ORIGIN>/<PACKAGE>/<VERSION>/<RELEASE>` identifier per line and retrieves all pages from Builder. Use `--limit N` to show at most N packages, or `--json` to print a JSON array of identifiers. An empty channel prints a message; with `--json`, it prints `[]`.
+The command prints one fully qualified `<ORIGIN>/<PACKAGE>/<VERSION>/<RELEASE>` identifier for each line and retrieves all pages from Builder. Use `--limit N` to show at most N packages, or `--json` to print a JSON array of identifiers. An empty channel prints a message; with `--json`, it prints `[]`.
 
 For a private origin, pass `--auth <AUTH_TOKEN>` (or `-z`), set `HAB_AUTH_TOKEN`, or configure an auth token in `cli.toml`. Use `--url <BLDR_URL>` to select a different Builder endpoint. `HAB_BLDR_URL` and `cli.toml` are also supported.
 
