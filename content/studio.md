@@ -22,7 +22,7 @@ In order to explain why that is, so that there is a common starting point, my go
 
 ## Environment variables and sudo
 
-On Linux and macOS, Habitat uses `sudo` when the command isn't already running as root. Habitat requests that sudo preserve these [environment variables](/reference/environment_variables/) when they're set:
+On Linux and macOS, Habitat uses `sudo` when the command isn't already running as root, except for Docker Studios when the user is listed in the `docker` group. Habitat requests that sudo preserve these [environment variables](/reference/environment_variables/) when they're set:
 
 - Variables beginning with `HAB_`, including `HAB_STUDIO_SECRET_*`.
 - `ARTIFACT_PATH`, `CERT_PATH`, and `SSL_CERT_FILE`.
