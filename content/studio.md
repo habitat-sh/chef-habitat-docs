@@ -20,27 +20,19 @@ In order to explain why that is, so that there is a common starting point, my go
 
 {{< readfile file="content/reusable/md/habitat_studio_overview.md" >}}
 
-## Preserve environment variables with sudo
+## Environment variables and sudo
 
-On Linux and macOS, the `hab` command attempts to use `sudo` to elevate your privileges when Habitat Studio requires root access. You need permission to run Habitat through sudo and may receive a password prompt.
+On Linux and macOS, Habitat uses `sudo` when the command isn't already running as root. Habitat requests that sudo preserve these [environment variables](/reference/environment_variables/) when they're set:
 
-Habitat uses `sudo --preserve-env=<names>` instead of `sudo -E` to request preservation of selected [environment variables](/reference/environment_variables/). When present before elevation, these include all variables whose names begin with uppercase `HAB_`, including Studio secrets, executable overrides, and values loaded from CLI configuration.
+- Variables beginning with `HAB_`, including `HAB_STUDIO_SECRET_*`.
+- `ARTIFACT_PATH`, `CERT_PATH`, and `SSL_CERT_FILE`.
+- `BUILD_PKG_TARGET`, `DEBUG`, `DO_CHECK`, `NO_INSTALL_DEPS`, `QUIET`, `RUST_LOG`, `STUDIO_TYPE`, `TERM`, and `VERBOSE`.
+- `NO_ARTIFACT_PATH`, `NO_CERT_PATH`, `NO_MOUNT`, `NO_SRC_PATH`, and `SRC_PATH`.
+- `http_proxy`, `https_proxy`, `no_proxy`, and `all_proxy`, and their uppercase equivalents.
+- `DOCKER_HOST`, `DOCKER_CONTEXT`, `DOCKER_CONFIG`, `DOCKER_CERT_PATH`, `DOCKER_TLS_VERIFY`, `DOCKER_API_VERSION`, `DOCKER_DEFAULT_PLATFORM`, and `SSH_AUTH_SOCK`.
+- `PATH` for native builds (`-N`).
 
-Habitat also requests `ARTIFACT_PATH`, `CERT_PATH`, and `SSL_CERT_FILE` for artifact and certificate settings. Build and Studio settings include `BUILD_PKG_TARGET`, `DO_CHECK`, `NO_INSTALL_DEPS`, and `STUDIO_TYPE`. Mount settings include `NO_ARTIFACT_PATH`, `NO_CERT_PATH`, `NO_SRC_PATH`, `SRC_PATH`, and `NO_MOUNT`. Output settings include `DEBUG`, `QUIET`, `VERBOSE`, `RUST_LOG`, and `TERM`.
-
-Habitat requests the proxy settings `http_proxy`, `https_proxy`, `no_proxy`, and `all_proxy` and their uppercase equivalents. Docker client settings include `DOCKER_HOST`, `DOCKER_CONTEXT`, `DOCKER_CONFIG`, `DOCKER_CERT_PATH`, `DOCKER_TLS_VERIFY`, `DOCKER_API_VERSION`, `DOCKER_DEFAULT_PLATFORM`, and `SSH_AUTH_SOCK`.
-
-Habitat requests `PATH` for native builds (`-N`). Other Studio modes use sudo's `PATH` policy.
-
-Habitat passes variable names to sudo without adding their values, including secrets, to command arguments. Names must contain only ASCII letters, digits, and underscores. Preserving variables through sudo doesn't change which variables are passed into a Studio.
-
-Sudo controls authorization and environment filtering, and may deny the request if your sudoers policy doesn't permit preserving the selected variables. Habitat doesn't edit sudoers or bypass that policy. Variables retained separately by administrator policy remain available, and Habitat passes the original command and arguments to sudo so existing argument restrictions still apply.
-
-{{< note >}}
-
-Your sudo installation must support `--preserve-env=<names>`. Commands that don't require elevation retain their existing environment. This behavior applies to Habitat's own elevation and doesn't change separate sudo calls in CI scripts.
-
-{{< /note >}}
+Sudoers policy controls whether these variables are preserved. Variable names must contain only ASCII letters, digits, and underscores. Preserving variables through sudo doesn't change which variables are passed into the Studio.
 
 ## Customize Habitat Studio
 
