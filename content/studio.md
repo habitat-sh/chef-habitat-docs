@@ -20,6 +20,20 @@ In order to explain why that is, so that there is a common starting point, my go
 
 {{< readfile file="content/reusable/md/habitat_studio_overview.md" >}}
 
+## Environment variables and sudo
+
+On Linux and macOS, Habitat uses `sudo` when the command isn't already running as root, except for Docker Studios when the user is listed in the `docker` group. Habitat requests that sudo preserve these [environment variables](/reference/environment_variables/) when they're set:
+
+- Variables beginning with `HAB_`, including `HAB_STUDIO_SECRET_*`.
+- `ARTIFACT_PATH`, `CERT_PATH`, and `SSL_CERT_FILE`.
+- `BUILD_PKG_TARGET`, `DEBUG`, `DO_CHECK`, `NO_INSTALL_DEPS`, `QUIET`, `RUST_LOG`, `STUDIO_TYPE`, `TERM`, and `VERBOSE`.
+- `NO_ARTIFACT_PATH`, `NO_CERT_PATH`, `NO_MOUNT`, `NO_SRC_PATH`, and `SRC_PATH`.
+- `http_proxy`, `https_proxy`, `no_proxy`, and `all_proxy`, and their uppercase equivalents.
+- `DOCKER_HOST`, `DOCKER_CONTEXT`, `DOCKER_CONFIG`, `DOCKER_CERT_PATH`, `DOCKER_TLS_VERIFY`, `DOCKER_API_VERSION`, `DOCKER_DEFAULT_PLATFORM`, and `SSH_AUTH_SOCK`.
+- `PATH` for native builds (`-N`).
+
+Sudoers policy controls whether these variables are preserved. Variable names must contain only ASCII letters, digits, and underscores. Preserving variables through sudo doesn't change which variables are passed into the Studio.
+
 ## Customize Habitat Studio
 
 You can customize Chef Habitat Studio's environment by defining [environment variables](/reference/environment_variables/) in a Habitat Studio profile file. This file is similar to `~/.bashrc` or `$PROFILE`.
